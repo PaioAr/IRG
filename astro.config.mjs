@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: "https://paioar.github.io",
-  base: "/irg-banfield",
+  base: "/IRG",
   compressHTML: true,
   prefetch: {
     prefetchAll: true,
