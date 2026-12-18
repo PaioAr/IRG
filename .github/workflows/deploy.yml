@@ -2,7 +2,7 @@ name: Deploy a GitHub Pages
 
 on:
   push:
-    branches: [main]   # cambia a main si tu rama se llama main
+    branches: [main]
   workflow_dispatch:
 
 permissions:
