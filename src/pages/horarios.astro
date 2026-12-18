@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+
+const schedules = [
+  {
+    category: 'Clases regulares',
+    title: 'Turno Mañana',
+    subtitle: 'Ingreso general 07:30 hs (referencia) · 1.º a 6.º año',
+    description:
+      'Grilla horaria de cursada regular para todas las divisiones del Turno Mañana.',
+    href: `${SITE.legacyDocsBaseUrl}/PDF/TurnoMañana.pdf`,
+    badge: 'Mañana',
+    badgeClass: 'bg-irg-gold text-irg-ink',
+  },
+  {
+    category: 'Clases regulares',
+    title: 'Turno Tarde',
+    subtitle: 'Ingreso general 13:00 hs (referencia) · 1.º a 6.º año',
+    description:
+      'Grilla horaria de cursada regular y talleres correspondientes al Turno Tarde.',
+    href: `${SITE.legacyDocsBaseUrl}/PDF/TurnoTarde.pdf`,
+    badge: 'Tarde',
+    badgeClass: 'bg-irg-red text-white',
+  },
+  {
+    category: 'Área deportiva',
+    title: 'Educación Física',
+    subtitle: 'Sede: Gazcón Lawn Tennis Club · Banfield',
+    description:
+      'Horarios por año y división para las prácticas semanales de Educación Física.',
+    href: `${SITE.legacyDocsBaseUrl}/PDF/E.Fisica.pdf`,
+    badge: 'Ed. Física',
+    badgeClass: 'bg-irg-ink text-irg-gold',
+  },
+  {
+    category: 'Área humanidades',
+    title: 'Construcción de la Ciudadanía',
+    subtitle: 'Contraturnos y comisiones por curso',
+    description:
+      'Cronograma de cursada para los espacios de Construcción de la Ciudadanía.',
+    href: `${SITE.legacyDocsBaseUrl}/PDF/CDC.pdf`,
+    badge: 'Ciudadanía',
+    badgeClass: 'bg-irg-gold/50 text-irg-ink',
+  },
+];
+---
+
+<Layout
+  title={`Horarios · ${SITE.name}`}
+  description="Horarios de clases de Turno Mañana, Turno Tarde, Educación Física en Gazcón Lawn Tennis Club y Construcción de la Ciudadanía del Instituto Ricardo Güiraldes."
+>
+  <PageHeader
+    eyebrow="Organización escolar"
+    title="Horarios y grillas de cursada"
+    description="Consultá las grillas de Turno Mañana, Turno Tarde, Educación Física y Construcción de la Ciudadanía."
+    breadcrumbs={[{ label: 'Cartelera', href: '/cartelera' }, { label: 'Horarios' }]}
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2" data-reveal>
+      {
+        schedules.map((item) => (
+          <article class="flex flex-col justify-between rounded-3xl border border-irg-border bg-white p-7 transition duration-200 hover:-translate-y-0.5 hover:border-irg-ink">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-irg-muted">
+                  {item.category}
+                </span>
+                <span class:list={['rounded-full px-3 py-1 text-xs font-extrabold', item.badgeClass]}>
+                  {item.badge}
+                </span>
+              </div>
+
+              <h2 class="font-display mt-3 text-2xl font-extrabold text-irg-ink">{item.title}</h2>
+              <p class="mt-1 text-sm font-semibold text-irg-red-dark">{item.subtitle}</p>
+              <p class="mt-3 text-sm leading-relaxed text-irg-muted">{item.description}</p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-irg-border pt-5">
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-xl bg-irg-ink px-4 py-2.5 text-sm font-bold text-white transition hover:bg-irg-red-dark"
+              >
+                Abrir horario (PDF)
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="text-xs text-irg-muted">Documento PDF</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-12 grid gap-8 overflow-hidden rounded-3xl border border-irg-border bg-white p-7 lg:grid-cols-12 lg:items-center"
+      data-reveal
+    >
+      <div class="lg:col-span-6">
+        <span class="inline-block rounded-lg bg-irg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-irg-ink">
+          Sede Educación Física
+        </span>
+        <h2 class="font-display mt-4 text-2xl font-extrabold text-irg-ink">
+          {SITE.contact.peClub.name}
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-irg-muted sm:text-base">
+          Las actividades de Educación Física se realizan en{' '}
+          <strong class="font-semibold text-irg-ink">{SITE.contact.peClub.address}</strong>.
+        </p>
+        <p class="mt-3 text-sm text-irg-muted">
+          Ante cambios climáticos o reprogramaciones, confirmá las novedades comunicadas por Secretaría o en la{' '}
+          <a href="/cartelera" class="font-semibold text-irg-red-dark hover:underline">
+            Cartelera escolar
+          </a>.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="aspect-video w-full overflow-hidden rounded-2xl border border-irg-border bg-irg-paper">
+          <iframe
+            title="Mapa Gazcón Lawn Tennis Club"
+            src={SITE.contact.peClub.mapEmbedUrl}
+            class="h-full w-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

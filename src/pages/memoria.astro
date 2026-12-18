@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title={`24 de Marzo · Memoria, Verdad y Justicia · ${SITE.name}`}
+  description="Conmemoración institucional del 24 de marzo: Día Nacional de la Memoria, por la Verdad y la Justicia. Departamento de Ciencias Sociales - IRG Banfield."
+>
+  <PageHeader
+    eyebrow="Fechas conmemorativas"
+    title="24 de Marzo: Memoria, Verdad y Justicia"
+    description="Espacio de reflexión propuesto por el Departamento de Ciencias Sociales del Instituto Ricardo Güiraldes."
+    breadcrumbs={[{ label: 'Cartelera', href: '/cartelera' }, { label: '24 de Marzo' }]}
+  />
+
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <article class="rounded-3xl border border-irg-border bg-white p-7 sm:p-10" data-reveal>
+      <div class="border-b border-irg-border pb-6">
+        <span class="inline-block rounded-full bg-irg-ink px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-irg-gold">
+          Departamento de Ciencias Sociales
+        </span>
+        <h2 class="font-display mt-4 text-2xl font-extrabold text-irg-ink sm:text-3xl">
+          Día Nacional de la Memoria, por la Verdad y la Justicia
+        </h2>
+      </div>
+
+      <div class="mt-6 space-y-4 text-base leading-relaxed text-irg-muted">
+        <p>
+          Cada 24 de marzo recordamos en las escuelas argentinas el valor irrenunciable de la democracia, los derechos humanos y la construcción colectiva de la memoria histórica.
+        </p>
+        <p>
+          Desde el trabajo en el aula promovemos el pensamiento crítico, el respeto por las instituciones democráticas y el compromiso ciudadano de las nuevas generaciones.
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="font-display mb-3 text-sm font-bold uppercase tracking-wider text-irg-red-dark">
+          Material audiovisual
+        </h3>
+        <div class="aspect-video w-full overflow-hidden rounded-2xl border border-irg-border bg-irg-ink">
+          <iframe
+            title="Video conmemorativo 24 de marzo"
+            src="https://www.youtube.com/embed/Gz3xLvAAN0Q"
+            class="h-full w-full border-0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-irg-border pt-6">
+        <a
+          href="/cartelera"
+          class="inline-flex items-center gap-2 text-sm font-bold text-irg-red-dark hover:underline"
+        >
+          ← Volver a Cartelera
+        </a>
+      </div>
+    </article>
+  </section>
+</Layout>

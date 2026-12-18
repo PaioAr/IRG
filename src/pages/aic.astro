@@ -1,0 +1,86 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+
+const pillars = [
+  {
+    title: 'Convivencia respetuosa',
+    description:
+      'Cuidado del trato cotidiano entre estudiantes, docentes, directivos y personal, promoviendo la inclusión y el respeto mutuo.',
+  },
+  {
+    title: 'Cuidado del espacio común',
+    description:
+      'Responsabilidad compartida sobre las aulas, la sala de informática, el material escolar y las instalaciones deportivas.',
+  },
+  {
+    title: 'Compromiso académico',
+    description:
+      'Asistencia regular, puntualidad, uso del uniforme institucional y participación responsable en clase.',
+  },
+  {
+    title: 'Vínculo con las familias',
+    description:
+      'Comunicación clara y continua entre la escuela y las familias para acompañar cada trayectoria escolar.',
+  },
+];
+---
+
+<Layout
+  title={`Acuerdo Institucional de Convivencia (AIC) · ${SITE.name}`}
+  description="Acuerdo Institucional de Convivencia (AIC) del Instituto Ricardo Güiraldes de Banfield: pautas y documento oficial."
+>
+  <PageHeader
+    eyebrow="Marco institucional"
+    title="Acuerdo Institucional de Convivencia"
+    description="El AIC reúne los acuerdos, derechos y responsabilidades que ordenan la vida diaria en el Instituto Ricardo Güiraldes."
+    breadcrumbs={[{ label: 'Cartelera', href: '/cartelera' }, { label: 'AIC' }]}
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="grid gap-5 sm:grid-cols-2 lg:col-span-8" data-reveal>
+        {
+          pillars.map((pillar, idx) => (
+            <article class="rounded-3xl border border-irg-border bg-white p-6">
+              <span class="font-display inline-flex h-9 w-9 items-center justify-center rounded-xl bg-irg-gold text-sm font-extrabold text-irg-ink">
+                0{idx + 1}
+              </span>
+              <h2 class="font-display mt-4 text-lg font-extrabold text-irg-ink">
+                {pillar.title}
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-irg-muted">{pillar.description}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <aside class="rounded-3xl border border-irg-ink bg-irg-ink p-7 text-white lg:col-span-4" data-reveal data-delay="90">
+        <span class="inline-block rounded-lg bg-irg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-irg-ink">
+          Documento oficial
+        </span>
+        <h2 class="font-display mt-4 text-2xl font-extrabold text-white">
+          Resumen del AIC
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-gray-300">
+          Descargá el documento resumen del Acuerdo Institucional de Convivencia para consultar todas las pautas vigentes.
+        </p>
+
+        <a
+          href={`${SITE.legacyDocsBaseUrl}/PDF/AIC%20(resumen).pdf`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-irg-red px-5 py-3.5 text-sm font-bold text-white transition hover:bg-irg-red-dark"
+        >
+          Abrir / Descargar AIC (PDF)
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <p class="mt-4 text-xs text-gray-400">
+          También disponible para consulta en Secretaría ({SITE.contact.hours.secretaria}).
+        </p>
+      </aside>
+    </div>
+  </section>
+</Layout>

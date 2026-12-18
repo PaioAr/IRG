@@ -1,0 +1,219 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title={`RRHH · Trabajá con nosotros · ${SITE.name}`}
+  description="Sumate al equipo docente y administrativo del Instituto Ricardo Güiraldes en Banfield. Enviá tu CV a secretaría."
+>
+  <PageHeader
+    eyebrow="Recursos Humanos"
+    title="Queremos conocerte"
+    description="Participá de nuestras búsquedas docentes y administrativas. Enviá tus datos y adjuntá tu CV en formato Word o PDF."
+    breadcrumbs={[{ label: 'RRHH' }]}
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <form
+          id="rrhh-form"
+          class="space-y-5 rounded-3xl border border-irg-border bg-white p-7 sm:p-9"
+        >
+          <div class="border-b border-irg-border pb-4">
+            <h2 class="font-display text-2xl font-extrabold text-irg-ink">
+              Postulación espontánea
+            </h2>
+            <p class="mt-1 text-sm text-irg-muted">
+              Completá tus datos para generar el correo de postulación hacia Secretaría.
+            </p>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="rrhh-nombre" class="block text-sm font-bold text-irg-ink">
+                Nombre y apellido <span class="text-irg-red-dark">*</span>
+              </label>
+              <input
+                id="rrhh-nombre"
+                name="nombre"
+                type="text"
+                required
+                placeholder="Ej. María González"
+                class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="rrhh-telefono" class="block text-sm font-bold text-irg-ink">
+                Teléfono <span class="text-irg-red-dark">*</span>
+              </label>
+              <input
+                id="rrhh-telefono"
+                name="telefono"
+                type="tel"
+                required
+                placeholder="Ej. 11 5555-5555"
+                class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="rrhh-email" class="block text-sm font-bold text-irg-ink">
+                Email <span class="text-irg-red-dark">*</span>
+              </label>
+              <input
+                id="rrhh-email"
+                name="email"
+                type="email"
+                required
+                placeholder="tu@correo.com"
+                class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="rrhh-area" class="block text-sm font-bold text-irg-ink">
+                Área o materia de interés
+              </label>
+              <input
+                id="rrhh-area"
+                name="area"
+                type="text"
+                placeholder="Ej. Matemática, Inglés, Preceptoría"
+                class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="rrhh-cv" class="block text-sm font-bold text-irg-ink">
+              CV (Word o PDF)
+            </label>
+            <input
+              id="rrhh-cv"
+              name="cv"
+              type="file"
+              accept=".pdf,.doc,.docx"
+              class="mt-1.5 block w-full cursor-pointer rounded-xl border border-dashed border-irg-border bg-irg-paper px-4 py-3 text-sm text-irg-muted file:mr-4 file:rounded-lg file:border-0 file:bg-irg-gold file:px-3.5 file:py-1.5 file:text-xs file:font-bold file:text-irg-ink hover:border-irg-ink"
+            />
+            <p class="mt-1.5 text-xs text-irg-muted">
+              Recordá adjuntar el archivo seleccionado cuando se abra tu cliente de correo.
+            </p>
+          </div>
+
+          <div>
+            <label for="rrhh-comentario" class="block text-sm font-bold text-irg-ink">
+              Presentación / disponibilidad horaria
+            </label>
+            <textarea
+              id="rrhh-comentario"
+              name="comentario"
+              rows="4"
+              placeholder="Contanos brevemente tu experiencia docente, título habilitante y disponibilidad (Turno Mañana / Turno Tarde)..."
+              class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-irg-red-dark px-6 py-3 text-sm font-bold text-white transition hover:bg-irg-red"
+          >
+            Preparar envío por email
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p id="rrhh-feedback" class="hidden rounded-xl border border-irg-gold-deep/40 bg-irg-gold-soft px-4 py-3 text-sm font-medium text-irg-ink"></p>
+        </form>
+      </div>
+
+      <aside class="space-y-6 lg:col-span-5" data-reveal data-delay="90">
+        <div class="rounded-3xl border border-irg-ink bg-irg-ink p-7 text-white">
+          <span class="inline-block rounded-lg bg-irg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-irg-ink">
+            Envío directo
+          </span>
+          <h3 class="font-display mt-4 text-2xl font-extrabold text-white">
+            Correo de postulaciones
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-gray-300">
+            También podés enviarnos tu currículum en formato <strong class="text-white">PDF o Word</strong> directamente por email indicando en el asunto tu especialidad o cargo.
+          </p>
+          <a
+            href={`mailto:${SITE.contact.email}?subject=Postulaci%C3%B3n%20RRHH%20-%20IRG%20Banfield`}
+            class="mt-5 inline-flex items-center gap-2 rounded-xl bg-irg-gold px-5 py-3 text-sm font-extrabold text-irg-ink transition hover:bg-irg-gold-deep"
+          >
+            {SITE.contact.email}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="rounded-3xl border border-irg-border bg-white p-7">
+          <h3 class="font-display text-lg font-extrabold text-irg-ink">
+            Qué valoramos en el equipo
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm text-irg-muted">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-irg-red"></span>
+              <span>Compromiso con los valores del escudo: Integridad, Respeto y Generosidad.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-irg-gold-deep"></span>
+              <span>Acompañamiento cercano de las trayectorias estudiantiles en nivel secundario.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-irg-ink"></span>
+              <span>Trabajo articulado con el Equipo de Orientación Escolar y los talleres.</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ targetEmail: SITE.contact.email }}>
+  const initRrhhForm = () => {
+    const form = document.getElementById('rrhh-form');
+    const feedback = document.getElementById('rrhh-feedback');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const nombre = String(data.get('nombre') || '').trim();
+      const telefono = String(data.get('telefono') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const area = String(data.get('area') || '').trim();
+      const comentario = String(data.get('comentario') || '').trim();
+      const cvInput = document.getElementById('rrhh-cv');
+      const cvName = cvInput?.files?.[0]?.name;
+
+      const subject = `Postulación RRHH${area ? ` - ${area}` : ''} (${nombre})`;
+      const bodyLines = [
+        `Nombre y apellido: ${nombre}`,
+        `Teléfono: ${telefono}`,
+        `Email: ${email}`,
+        area ? `Área / Materia: ${area}` : '',
+        cvName ? `Archivo seleccionado para adjuntar: ${cvName}` : '',
+        '',
+        'Presentación:',
+        comentario || '(Sin comentarios adicionales)',
+      ].filter(Boolean);
+
+      if (feedback) {
+        feedback.textContent = cvName
+          ? `Abriendo tu cliente de correo hacia ${targetEmail}. Recordá adjuntar "${cvName}" antes de enviar.`
+          : `Abriendo tu cliente de correo hacia ${targetEmail}. No olvides adjuntar tu CV en PDF o Word.`;
+        feedback.classList.remove('hidden');
+      }
+
+      window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+    });
+  };
+
+  document.addEventListener('astro:page-load', initRrhhForm);
+</script>

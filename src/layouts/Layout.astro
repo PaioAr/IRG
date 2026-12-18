@@ -1,23 +1,104 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/plus-jakarta-sans';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${SITE.name} · ${SITE.shortName}`,
+  description = SITE.tagline,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F53426" />
+    <ClientRouter />
+  </head>
+  <body id="top" class="flex min-h-screen flex-col bg-irg-paper text-irg-ink antialiased">
+    <!-- Ultra-thin navigation progress bar -->
+    <div
+      id="nav-progress"
+      class="pointer-events-none fixed left-0 top-0 z-[60] h-0.5 w-0 bg-irg-red transition-all duration-200"
+      aria-hidden="true"
+    ></div>
+
+    <Navbar currentPath={currentPath} />
+
+    <main transition:name="page-main" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      const setupProgressAndReveals = () => {
+        const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (!revealEls.length) return;
+
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const el = entry.target as HTMLElement;
+                  const delay = el.dataset.delay;
+                  if (delay) {
+                    el.style.transitionDelay = `${delay}ms`;
+                  }
+                  el.classList.add('is-visible');
+                  observer.unobserve(el);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+          );
+
+          revealEls.forEach((el) => observer.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      };
+
+      document.addEventListener('astro:page-load', setupProgressAndReveals);
+
+      document.addEventListener('astro:before-preparation', () => {
+        const bar = document.getElementById('nav-progress');
+        if (bar) {
+          bar.style.opacity = '1';
+          bar.style.width = '70%';
+        }
+      });
+
+      document.addEventListener('astro:after-swap', () => {
+        const bar = document.getElementById('nav-progress');
+        if (bar) {
+          bar.style.width = '100%';
+          setTimeout(() => {
+            bar.style.opacity = '0';
+            bar.style.width = '0%';
+          }, 160);
+        }
+      });
+    </script>
+  </body>
+</html>

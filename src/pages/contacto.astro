@@ -1,0 +1,253 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title={`Contacto y Ubicación · ${SITE.name}`}
+  description="Teléfonos, correo electrónico, horarios de atención y ubicación en Domingo French 267, Banfield del Instituto Ricardo Güiraldes."
+>
+  <PageHeader
+    eyebrow="Canales de atención"
+    title="Contacto y ubicación"
+    description="Comunicate con Secretaría o Gerencia, consultá los horarios de atención o encontranos a metros de Av. Hipólito Yrigoyen en Banfield."
+    breadcrumbs={[{ label: 'Contacto' }]}
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="space-y-5 lg:col-span-5" data-reveal>
+        <div class="rounded-3xl border border-irg-border bg-white p-7">
+          <span class="text-xs font-bold uppercase tracking-wider text-irg-red-dark">
+            Datos institucionales
+          </span>
+          <h2 class="font-display mt-2 text-2xl font-extrabold text-irg-ink">
+            {SITE.name}
+          </h2>
+
+          <dl class="mt-6 space-y-5 text-sm">
+            <div class="border-b border-irg-border pb-4">
+              <dt class="text-xs font-bold uppercase tracking-wider text-irg-muted">Dirección</dt>
+              <dd class="mt-1 font-semibold text-irg-ink">
+                {SITE.contact.address} ({SITE.contact.postalCode})
+                <span class="block font-normal text-irg-muted">
+                  {SITE.contact.city} · {SITE.contact.landmark}
+                </span>
+              </dd>
+            </div>
+
+            <div class="border-b border-irg-border pb-4">
+              <dt class="text-xs font-bold uppercase tracking-wider text-irg-muted">Teléfonos</dt>
+              <dd class="mt-1.5 flex flex-wrap gap-3">
+                {
+                  SITE.contact.phones.map((phone) => (
+                    <a
+                      href={phone.href}
+                      class="inline-flex items-center rounded-xl bg-irg-paper px-3.5 py-2 font-bold text-irg-ink ring-1 ring-irg-border transition hover:bg-irg-gold/35"
+                    >
+                      {phone.label}
+                    </a>
+                  ))
+                }
+              </dd>
+            </div>
+
+            <div class="border-b border-irg-border pb-4">
+              <dt class="text-xs font-bold uppercase tracking-wider text-irg-muted">Correo electrónico</dt>
+              <dd class="mt-1">
+                <a
+                  href={`mailto:${SITE.contact.email}`}
+                  class="font-bold text-irg-red-dark hover:underline"
+                >
+                  {SITE.contact.email}
+                </a>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-bold uppercase tracking-wider text-irg-muted">Horarios de atención</dt>
+              <dd class="mt-2 space-y-2 text-irg-ink">
+                <p>
+                  <strong class="font-semibold">Gerencia:</strong>{' '}
+                  <span class="text-irg-muted">{SITE.contact.hours.gerencia}</span>
+                </p>
+                <p>
+                  <strong class="font-semibold">Secretaría:</strong>{' '}
+                  <span class="text-irg-muted">{SITE.contact.hours.secretaria}</span>
+                </p>
+                <p>
+                  <strong class="font-semibold">Inscripciones:</strong>{' '}
+                  <span class="text-irg-muted">{SITE.contact.hours.inscripciones}</span>
+                </p>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <a
+          href="/ubicacion"
+          class="flex items-center justify-between rounded-2xl border border-irg-ink bg-irg-gold/35 px-6 py-4 font-display text-sm font-extrabold text-irg-ink transition hover:bg-irg-gold/55"
+        >
+          <span>Ver vista ampliada de cómo llegar</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal data-delay="90">
+        <form
+          id="contact-form"
+          class="space-y-5 rounded-3xl border border-irg-border bg-white p-7 sm:p-9"
+        >
+          <div class="border-b border-irg-border pb-4">
+            <h2 class="font-display text-2xl font-extrabold text-irg-ink">
+              Escribinos tu consulta
+            </h2>
+            <p class="mt-1 text-sm text-irg-muted">
+              Completá el formulario para enviar un mensaje directo a {SITE.contact.email}.
+            </p>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="contact-nombre" class="block text-sm font-bold text-irg-ink">
+                Nombre y apellido <span class="text-irg-red-dark">*</span>
+              </label>
+              <input
+                id="contact-nombre"
+                name="nombre"
+                type="text"
+                required
+                placeholder="Tu nombre"
+                class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-telefono" class="block text-sm font-bold text-irg-ink">
+                Teléfono
+              </label>
+              <input
+                id="contact-telefono"
+                name="telefono"
+                type="tel"
+                placeholder="Ej. 11 4242-0358"
+                class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-email" class="block text-sm font-bold text-irg-ink">
+              Email <span class="text-irg-red-dark">*</span>
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              placeholder="tu@correo.com"
+              class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="contact-mensaje" class="block text-sm font-bold text-irg-ink">
+              Consulta <span class="text-irg-red-dark">*</span>
+            </label>
+            <textarea
+              id="contact-mensaje"
+              name="mensaje"
+              rows="5"
+              required
+              placeholder="Contanos en qué podemos ayudarte (inscripciones, horarios, documentación, etc.)..."
+              class="mt-1.5 w-full rounded-xl border border-irg-border bg-irg-paper px-4 py-2.5 text-sm text-irg-ink focus:border-irg-ink focus:bg-white focus:outline-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-irg-red-dark px-6 py-3 text-sm font-bold text-white transition hover:bg-irg-red"
+          >
+            Enviar consulta por correo
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p id="contact-feedback" class="hidden rounded-xl border border-irg-gold-deep/40 bg-irg-gold-soft px-4 py-3 text-sm font-medium text-irg-ink"></p>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="ubicacion"
+      class="mt-12 rounded-3xl border border-irg-border bg-white p-4 sm:p-6"
+      data-reveal
+    >
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 px-2">
+        <div>
+          <h2 class="font-display text-xl font-extrabold text-irg-ink">
+            Ubicación en Banfield
+          </h2>
+          <p class="text-sm text-irg-muted">
+            {SITE.contact.address} · {SITE.contact.city}
+          </p>
+        </div>
+        <a
+          href="https://maps.google.com/?q=Domingo+French+267,+Banfield,+Buenos+Aires"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-bold text-irg-red-dark hover:underline"
+        >
+          Abrir en Google Maps ↗
+        </a>
+      </div>
+      <div class="aspect-[16/9] w-full overflow-hidden rounded-2xl border border-irg-border bg-irg-paper md:aspect-[21/9]">
+        <iframe
+          title="Mapa de ubicación del Instituto Ricardo Güiraldes"
+          src={SITE.contact.mapEmbedUrl}
+          class="h-full w-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ targetEmail: SITE.contact.email }}>
+  const initContactForm = () => {
+    const form = document.getElementById('contact-form');
+    const feedback = document.getElementById('contact-feedback');
+    if (!form) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const nombre = String(data.get('nombre') || '').trim();
+      const telefono = String(data.get('telefono') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const mensaje = String(data.get('mensaje') || '').trim();
+
+      const subject = `Consulta Web IRG - ${nombre}`;
+      const body = [
+        `Nombre: ${nombre}`,
+        telefono ? `Teléfono: ${telefono}` : '',
+        `Email: ${email}`,
+        '',
+        'Mensaje:',
+        mensaje,
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      if (feedback) {
+        feedback.textContent = `Abriendo tu aplicación de correo para enviar la consulta a ${targetEmail}.`;
+        feedback.classList.remove('hidden');
+      }
+
+      window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  };
+
+  document.addEventListener('astro:page-load', initContactForm);
+</script>

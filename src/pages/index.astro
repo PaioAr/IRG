@@ -1,11 +1,353 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import ShieldLogo from '../components/ShieldLogo.astro';
+import { SITE } from '../data/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const directoryLinks = [
+  {
+    num: '01',
+    title: 'Reserva de vacante e inscripciones',
+    detail: `Documentación necesaria, pasos y horarios de Secretaría para el ciclo ${SITE.currentCycle}.`,
+    href: '/reserva',
+  },
+  {
+    num: '02',
+    title: 'Horarios de cursada y Ed. Física',
+    detail: 'Grillas de Turno Mañana, Turno Tarde, Construcción Ciudadana y sede deportiva.',
+    href: '/horarios',
+  },
+  {
+    num: '03',
+    title: 'Cartelera y comunicados',
+    detail: 'Novedades académicas, mesas de exámenes, talleres y fechas conmemorativas.',
+    href: '/cartelera',
+  },
+  {
+    num: '04',
+    title: 'Acuerdo Institucional de Convivencia (AIC)',
+    detail: 'Pautas de convivencia escolar y descarga del documento institucional.',
+    href: '/aic',
+  },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="Instituto Ricardo Güiraldes · Banfield | Nivel Secundario"
+  description="Instituto Ricardo Güiraldes (IRG Banfield). Educación secundaria en Banfield desde 1969, apostando a la formación integral con Integridad, Respeto y Generosidad."
+>
+  <!-- Editorial Hero -->
+  <section class="bg-editorial-grid relative border-b border-irg-border bg-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+      <div class="lg:col-span-7">
+        <div class="hero-stagger-1 inline-flex items-center gap-2.5 rounded-full border border-irg-border bg-irg-paper px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-irg-ink">
+          <span class="h-2 w-2 rounded-full bg-irg-red"></span>
+          Nivel Secundario · Banfield · Desde {SITE.foundedYear}
+        </div>
+
+        <h1 class="hero-stagger-2 font-display mt-5 text-4xl font-extrabold tracking-tight text-irg-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+          Más de 55 años apostando a la{' '}
+          <span class="relative inline-block">
+            <span class="relative z-10">formación integral</span>
+            <span class="absolute bottom-1 left-0 -z-0 h-3.5 w-full bg-irg-gold/80" aria-hidden="true"></span>
+          </span>
+        </h1>
+
+        <p class="hero-stagger-3 mt-6 max-w-2xl text-base leading-relaxed text-irg-muted sm:text-lg">
+          En el <strong class="font-semibold text-irg-ink">Instituto Ricardo Güiraldes</strong> acompañamos a cada estudiante durante toda la secundaria, combinando el diseño curricular oficial con talleres extraprogramáticos, orientación vocacional y un trato cercano con las familias de Banfield.
+        </p>
+
+        <div class="hero-stagger-3 mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="/reserva"
+            class="group inline-flex items-center justify-center gap-2 rounded-xl bg-irg-red-dark px-6 py-3.5 text-sm font-bold text-white transition duration-150 hover:-translate-y-0.5 hover:bg-irg-red"
+          >
+            Reservar vacante
+            <span class="transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/nosotros"
+            class="inline-flex items-center justify-center rounded-xl border border-irg-ink bg-white px-6 py-3.5 text-sm font-bold text-irg-ink transition duration-150 hover:bg-irg-gold/30"
+          >
+            Conocer el Instituto
+          </a>
+          <a
+            href="/contacto"
+            class="px-2 py-2 text-sm font-semibold text-irg-ink underline decoration-irg-red decoration-2 underline-offset-4 transition hover:text-irg-red-dark"
+          >
+            Cómo llegar
+          </a>
+        </div>
+
+        <dl class="hero-stagger-3 mt-12 grid grid-cols-3 gap-6 border-t border-irg-border pt-7 sm:max-w-lg">
+          <div>
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-irg-muted">Fundación</dt>
+            <dd class="font-display mt-1 text-2xl font-extrabold text-irg-ink">{SITE.foundedYear}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-irg-muted">Cursada</dt>
+            <dd class="font-display mt-1 text-2xl font-extrabold text-irg-ink">Mañana y Tarde</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-bold uppercase tracking-wider text-irg-muted">Sede</dt>
+            <dd class="font-display mt-1 text-2xl font-extrabold text-irg-red-dark">French 267</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Architectural Crest Panel -->
+      <div class="hero-stagger-2 lg:col-span-5">
+        <div class="overflow-hidden rounded-3xl border border-irg-border bg-irg-paper shadow-sm">
+          <div class="flex h-2 w-full">
+            <div class="w-1/2 bg-irg-red"></div>
+            <div class="w-1/2 bg-irg-gold"></div>
+          </div>
+
+          <div class="p-8 sm:p-9">
+            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-widest text-irg-muted">
+              <span>Emblema escolar</span>
+              <span class="rounded-md bg-irg-ink px-2.5 py-0.5 text-irg-gold">I · R · G</span>
+            </div>
+
+            <div class="my-8 flex flex-col items-center text-center">
+              <div class="rounded-2xl border border-irg-border bg-white p-6 transition-transform duration-300 hover:scale-[1.03]">
+                <ShieldLogo size={136} />
+              </div>
+              <p class="font-display mt-5 text-xl font-extrabold text-irg-ink">
+                {SITE.name}
+              </p>
+              <p class="mt-1 text-sm text-irg-muted">
+                {SITE.contact.address} · {SITE.contact.landmark}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 divide-x divide-irg-border rounded-xl border border-irg-border bg-white py-3 text-center">
+              <div>
+                <span class="font-display block text-base font-extrabold text-irg-red-dark">I</span>
+                <span class="text-[11px] font-semibold text-irg-ink">Integridad</span>
+              </div>
+              <div>
+                <span class="font-display block text-base font-extrabold text-irg-red-dark">R</span>
+                <span class="text-[11px] font-semibold text-irg-ink">Respeto</span>
+              </div>
+              <div>
+                <span class="font-display block text-base font-extrabold text-irg-red-dark">G</span>
+                <span class="text-[11px] font-semibold text-irg-ink">Generosidad</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Band (Dark Ink + Official School Quote) -->
+  <section class="bg-irg-ink text-white">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <span class="text-xs font-bold uppercase tracking-widest text-irg-gold">
+            Identidad institucional
+          </span>
+          <blockquote class="font-display mt-3 text-2xl font-bold leading-snug text-white sm:text-3xl">
+            “{SITE.officialValuesQuote}”
+          </blockquote>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <a
+            href="/nosotros"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-2.5 text-sm font-bold text-irg-gold transition hover:border-irg-gold hover:bg-white/5"
+          >
+            Leer proyecto educativo
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="mt-10 grid divide-y divide-white/15 border-t border-white/15 pt-8 md:grid-cols-3 md:divide-x md:divide-y-0"
+        data-reveal
+        data-delay="90"
+      >
+        {
+          SITE.values.map((val, i) => (
+            <div class:list={['py-5 md:py-0', i === 0 ? 'md:pr-8' : i === 1 ? 'md:px-8' : 'md:pl-8']}>
+              <div class="flex items-center gap-3">
+                <span class="font-display flex h-9 w-9 items-center justify-center rounded-lg bg-irg-gold text-base font-extrabold text-irg-ink">
+                  {val.letter}
+                </span>
+                <h2 class="font-display text-lg font-extrabold text-white">{val.title}</h2>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-gray-300">{val.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Proposal (Asymmetric Editorial Bento) -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-5" data-reveal>
+        <div class="flex items-center gap-3">
+          <span class="h-1 w-8 rounded-full bg-irg-red"></span>
+          <span class="text-xs font-bold uppercase tracking-widest text-irg-red-dark">
+            Vida académica
+          </span>
+        </div>
+        <h2 class="font-display mt-3 text-3xl font-extrabold tracking-tight text-irg-ink sm:text-4xl">
+          Secundaria completa con talleres y orientación
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-irg-muted">
+          Sobre el diseño curricular oficial sumamos materias extraprogramáticas, seguimiento del{' '}
+          <strong class="font-semibold text-irg-ink">Equipo de Orientación Escolar</strong> y{' '}
+          <strong class="font-semibold text-irg-ink">Talleres de Orientación Vocacional</strong> para acompañar la elección de la modalidad y el paso hacia estudios superiores o el trabajo.
+        </p>
+
+        <div class="mt-7 rounded-2xl border border-irg-border bg-white p-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-irg-red-dark">Deportes</p>
+          <p class="font-display mt-1 text-base font-extrabold text-irg-ink">
+            Educación Física en {SITE.contact.peClub.name}
+          </p>
+          <p class="mt-1 text-sm text-irg-muted">{SITE.contact.peClub.address}</p>
+        </div>
+      </div>
+
+      <div class="space-y-5 lg:col-span-7">
+        <!-- Featured Workshop -->
+        <article
+          class="rounded-3xl border border-irg-border bg-white p-7 transition duration-200 hover:border-irg-ink"
+          data-reveal
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="rounded-full bg-irg-red-soft px-3 py-1 text-xs font-bold text-irg-red-dark">
+              Taller extraprogramático
+            </span>
+            <span class="text-xs font-semibold text-irg-muted">Sala equipada con notebooks</span>
+          </div>
+          <h3 class="font-display mt-4 text-2xl font-extrabold text-irg-ink">
+            Informática y Tecnología
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-irg-muted sm:text-base">
+            Contamos con una sala de informática equipada con notebooks conectadas a internet para trabajar competencias digitales, herramientas productivas y proyectos tecnológicos desde el aula.
+          </p>
+        </article>
+
+        <!-- Secondary Pair -->
+        <div class="grid gap-5 sm:grid-cols-2" data-reveal data-delay="80">
+          <article class="rounded-3xl border border-irg-border bg-irg-gold/25 p-6 transition duration-200 hover:border-irg-ink">
+            <span class="text-xs font-bold uppercase tracking-wider text-irg-ink/70">Expresión</span>
+            <h3 class="font-display mt-2 text-xl font-extrabold text-irg-ink">
+              Arte y Comunicación
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-irg-ink/80">
+              Prácticas teatrales, expresivas y comunicacionales integradas a la formación general.
+            </p>
+          </article>
+
+          <article class="rounded-3xl border border-irg-border bg-white p-6 transition duration-200 hover:border-irg-ink">
+            <span class="text-xs font-bold uppercase tracking-wider text-irg-red-dark">Idioma</span>
+            <h3 class="font-display mt-2 text-xl font-extrabold text-irg-ink">Inglés</h3>
+            <p class="mt-2 text-sm leading-relaxed text-irg-muted">
+              Mayor carga horaria para fortalecer la comprensión y la comunicación en lengua extranjera.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ruled Directory Index -->
+  <section class="border-t border-irg-border bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 border-b border-irg-border pb-6 md:flex-row md:items-end" data-reveal>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-irg-red-dark">
+            Accesos útiles
+          </span>
+          <h2 class="font-display mt-2 text-3xl font-extrabold tracking-tight text-irg-ink">
+            Información para familias y estudiantes
+          </h2>
+        </div>
+        <a href="/actividades" class="text-sm font-bold text-irg-red-dark hover:underline">
+          Ir a Actividades por curso →
+        </a>
+      </div>
+
+      <div class="divide-y divide-irg-border" data-reveal data-delay="70">
+        {
+          directoryLinks.map((row) => (
+            <a
+              href={row.href}
+              class="group grid items-center gap-4 py-6 transition-colors hover:bg-irg-paper/70 sm:grid-cols-12 sm:px-4"
+            >
+              <span class="font-display text-sm font-extrabold text-irg-red-dark sm:col-span-1">
+                {row.num}
+              </span>
+              <h3 class="font-display text-lg font-extrabold text-irg-ink sm:col-span-5">
+                {row.title}
+              </h3>
+              <p class="text-sm text-irg-muted sm:col-span-5">{row.detail}</p>
+              <span class="font-display text-right text-lg font-bold text-irg-ink transition-transform duration-150 group-hover:translate-x-1 sm:col-span-1">
+                →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Campus / Contact Strip -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <div
+      class="grid gap-8 rounded-3xl border border-irg-ink bg-irg-gold/30 p-8 sm:p-10 lg:grid-cols-12 lg:items-center"
+      data-reveal
+    >
+      <div class="lg:col-span-7">
+        <span class="inline-block rounded-md bg-irg-ink px-3 py-1 text-xs font-bold uppercase tracking-wider text-irg-gold">
+          Sede Banfield
+        </span>
+        <h2 class="font-display mt-4 text-2xl font-extrabold text-irg-ink sm:text-3xl">
+          {SITE.contact.address} · {SITE.contact.landmark}
+        </h2>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-irg-ink/85 sm:text-base">
+          Atención presencial en Secretaría, consultas telefónicas y coordinación de entrevistas de ingreso.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="/contacto"
+            class="rounded-xl bg-irg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-irg-red-dark"
+          >
+            Contacto y mapa
+          </a>
+          <a
+            href={`mailto:${SITE.contact.email}`}
+            class="rounded-xl border border-irg-ink bg-white px-5 py-3 text-sm font-bold text-irg-ink transition hover:bg-irg-paper"
+          >
+            {SITE.contact.email}
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-3 rounded-2xl border border-irg-ink/15 bg-white p-6 text-sm lg:col-span-5">
+        <div class="flex justify-between gap-4 border-b border-irg-border pb-2.5">
+          <span class="font-semibold text-irg-muted">Teléfonos</span>
+          <span class="font-bold text-irg-ink">4242-0358 / 4202-6748</span>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-irg-border pb-2.5">
+          <span class="font-semibold text-irg-muted">Gerencia</span>
+          <span class="text-right font-medium text-irg-ink">08:00 a 16:30 hs</span>
+        </div>
+        <div class="flex justify-between gap-4 border-b border-irg-border pb-2.5">
+          <span class="font-semibold text-irg-muted">Secretaría</span>
+          <span class="text-right font-medium text-irg-ink">08:00 a 11:00 hs</span>
+        </div>
+        <div class="flex justify-between gap-4">
+          <span class="font-semibold text-irg-muted">Inscripciones</span>
+          <span class="text-right font-medium text-irg-ink">09:00–11:00 / 14:00–16:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>

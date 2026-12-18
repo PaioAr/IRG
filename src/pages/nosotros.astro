@@ -1,0 +1,200 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ShieldLogo from '../components/ShieldLogo.astro';
+import { SITE } from '../data/site';
+
+const esperaEstudiantes = [
+  'Puntualidad y asistencia regular a clases y actividades escolares.',
+  'Uso obligatorio del uniforme institucional.',
+  'Sostenimiento de un clima de trabajo y respeto mutuo entre estudiantes y docentes.',
+  'Aceptación de la diversidad y respeto por los derechos de toda la comunidad.',
+];
+
+const esperaFamilias = [
+  'Respeto por el proyecto institucional y la propuesta pedagógica del colegio.',
+  'Respeto hacia las figuras de autoridad y el equipo docente.',
+  'Lectura, firma y notificación de todas las comunicaciones enviadas por la escuela.',
+  'Concurrencia a las reuniones y entrevistas convocadas por la institución.',
+];
+
+const ofreceInstituto = [
+  'Formación integral ética y académica para insertarse críticamente en la sociedad.',
+  'Acompañamiento cercano junto al Equipo de Orientación Escolar.',
+  'Talleres de Orientación Vocacional para guiar la elección de modalidad y futuro.',
+  'Espacios extraprogramáticos: Arte y Comunicación, Inglés, Informática y Ed. Física.',
+];
+---
+
+<Layout
+  title={`Nosotros · ${SITE.name}`}
+  description="Historia, valores del escudo (Integridad, Respeto, Generosidad), propuesta pedagógica y acuerdos institucionales del Instituto Ricardo Güiraldes de Banfield."
+>
+  <PageHeader
+    eyebrow="Sobre el Instituto"
+    title="Más de 55 años formando en Banfield"
+    description="Institución de nivel secundario fundada en 1969. Conocé nuestra historia, los valores del escudo y el compromiso compartido con estudiantes y familias."
+    breadcrumbs={[{ label: 'Nosotros' }]}
+  />
+
+  <!-- Story & Shield Values -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="space-y-5 text-base leading-relaxed text-irg-muted lg:col-span-7" data-reveal>
+        <h2 class="font-display text-2xl font-extrabold text-irg-ink sm:text-3xl">
+          Identidad y propuesta educativa
+        </h2>
+        <p>
+          Desde <strong class="font-semibold text-irg-ink">{SITE.foundedYear}</strong>, el{' '}
+          <strong class="font-semibold text-irg-ink">{SITE.name}</strong> brinda educación secundaria en Banfield con la mirada puesta en formar egresados preparados en lo académico, lo laboral y lo humano.
+        </p>
+        <p>
+          Ubicado en <strong class="font-semibold text-irg-ink">{SITE.contact.address}</strong>, a metros de Av. Hipólito Yrigoyen, el colegio combina el diseño curricular oficial con el acompañamiento del{' '}
+          <strong class="font-semibold text-irg-ink">Equipo de Orientación Escolar</strong>.
+        </p>
+        <p>
+          Además, sumamos talleres extraprogramáticos de{' '}
+          <strong class="font-semibold text-irg-ink">Arte y Comunicación</strong>,{' '}
+          <strong class="font-semibold text-irg-ink">Inglés</strong>,{' '}
+          <strong class="font-semibold text-irg-ink">Informática y Tecnología</strong> (con sala equipada con notebooks) y{' '}
+          <strong class="font-semibold text-irg-ink">Educación Física</strong>.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5" data-reveal data-delay="90">
+        <div class="rounded-3xl border border-irg-border bg-white p-7">
+          <div class="flex items-center gap-4 border-b border-irg-border pb-5">
+            <ShieldLogo size={62} />
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-irg-red-dark">
+                Nuestro escudo, nuestra identidad
+              </p>
+              <h3 class="font-display text-xl font-extrabold text-irg-ink">
+                Integridad · Respeto · Generosidad
+              </h3>
+            </div>
+          </div>
+          <p class="mt-4 text-xs italic text-irg-muted">
+            “{SITE.officialValuesQuote}”
+          </p>
+          <ul class="mt-5 space-y-4">
+            {
+              SITE.values.map((val) => (
+                <li class="flex gap-3.5">
+                  <span class="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-irg-gold text-sm font-extrabold text-irg-ink">
+                    {val.letter}
+                  </span>
+                  <div>
+                    <p class="font-display text-sm font-bold text-irg-ink">{val.title}</p>
+                    <p class="text-xs leading-relaxed text-irg-muted">{val.description}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional Compact -->
+  <section class="border-y border-irg-border bg-white py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl" data-reveal>
+        <span class="text-xs font-bold uppercase tracking-widest text-irg-red-dark">
+          Acuerdo educativo
+        </span>
+        <h2 class="font-display mt-2 text-3xl font-extrabold text-irg-ink">
+          Lo que construimos entre escuela, estudiantes y familias
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3" data-reveal data-delay="70">
+        <article class="rounded-2xl border border-irg-border bg-irg-paper p-7">
+          <span class="inline-block rounded-lg bg-irg-red px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+            Estudiantes
+          </span>
+          <h3 class="font-display mt-4 text-xl font-extrabold text-irg-ink">
+            La escuela espera de sus estudiantes
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-irg-muted">
+            {
+              esperaEstudiantes.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-irg-red" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-irg-border bg-irg-paper p-7">
+          <span class="inline-block rounded-lg bg-irg-gold px-3 py-1 text-xs font-bold uppercase tracking-wider text-irg-ink">
+            Familias
+          </span>
+          <h3 class="font-display mt-4 text-xl font-extrabold text-irg-ink">
+            La escuela espera de las familias
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-irg-muted">
+            {
+              esperaFamilias.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-irg-gold-deep" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border border-irg-ink bg-irg-ink p-7 text-white">
+          <span class="inline-block rounded-lg bg-irg-gold px-3 py-1 text-xs font-bold uppercase tracking-wider text-irg-ink">
+            El Instituto
+          </span>
+          <h3 class="font-display mt-4 text-xl font-extrabold text-white">
+            El Instituto ofrece a su comunidad
+          </h3>
+          <ul class="mt-5 space-y-3 text-sm leading-relaxed text-gray-200">
+            {
+              ofreceInstituto.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-irg-gold" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+      </div>
+
+      <div
+        class="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-irg-border bg-irg-gold-soft p-6"
+        data-reveal
+      >
+        <div>
+          <p class="font-display text-lg font-extrabold text-irg-ink">
+            Acuerdo Institucional de Convivencia (AIC)
+          </p>
+          <p class="mt-1 text-sm text-irg-muted">
+            Consultá las normas de convivencia escolar y descargá el documento completo.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/aic"
+            class="rounded-xl bg-irg-ink px-5 py-2.5 text-sm font-bold text-white transition hover:bg-irg-red-dark"
+          >
+            Ver AIC
+          </a>
+          <a
+            href="/reserva"
+            class="rounded-xl bg-irg-red-dark px-5 py-2.5 text-sm font-bold text-white transition hover:bg-irg-red"
+          >
+            Reserva de vacante
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

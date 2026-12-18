@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+
+const years = [
+  { year: '1.º Año', code: '1', divisions: ['A', 'B', 'C', 'D', 'E', 'F'] },
+  { year: '2.º Año', code: '2', divisions: ['A', 'B', 'C', 'D'] },
+  { year: '3.º Año', code: '3', divisions: ['A', 'B', 'C', 'D'] },
+  { year: '4.º Año', code: '4', divisions: ['A', 'B', 'C', 'D'] },
+  { year: '5.º Año', code: '5', divisions: ['A', 'B', 'C', 'D'] },
+  { year: '6.º Año', code: '6', divisions: ['A', 'B', 'C', 'D'] },
+];
+---
+
+<Layout
+  title={`Actividades y Evaluaciones · ${SITE.name}`}
+  description="Organización por turno, año y división para consultar actividades académicas y evaluaciones del Instituto Ricardo Güiraldes."
+>
+  <PageHeader
+    eyebrow="Material académico"
+    title="Actividades y evaluaciones"
+    description="Elegí tu turno y año para consultar las divisiones vigentes, guías de estudio y programas de examen."
+    breadcrumbs={[{ label: 'Cartelera', href: '/cartelera' }, { label: 'Actividades' }]}
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div
+      class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-irg-border bg-white p-5"
+      data-reveal
+    >
+      <div>
+        <p class="font-display text-base font-extrabold text-irg-ink">Elegí tu turno</p>
+        <p class="text-xs text-irg-muted">Organizado de 1.º a 6.º año por división (A–F).</p>
+      </div>
+      <div class="inline-flex rounded-xl bg-irg-paper p-1.5 ring-1 ring-irg-border">
+        <button
+          type="button"
+          data-shift-btn="M"
+          aria-pressed="true"
+          class="rounded-lg bg-irg-ink px-4 py-2 text-sm font-bold text-irg-gold transition"
+        >
+          Turno Mañana
+        </button>
+        <button
+          type="button"
+          data-shift-btn="T"
+          aria-pressed="false"
+          class="rounded-lg px-4 py-2 text-sm font-bold text-irg-ink transition hover:bg-white"
+        >
+          Turno Tarde
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal data-delay="70">
+      {
+        years.map((item) => (
+          <article class="rounded-3xl border border-irg-border bg-white p-6 transition duration-200 hover:border-irg-ink">
+            <div class="flex items-center justify-between border-b border-irg-border pb-4">
+              <h2 class="font-display text-xl font-extrabold text-irg-ink">{item.year}</h2>
+              <span
+                data-shift-badge
+                class="rounded-full bg-irg-gold/50 px-3 py-1 text-xs font-bold text-irg-ink"
+              >
+                Turno Mañana
+              </span>
+            </div>
+
+            <div class="mt-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-irg-muted">
+                Divisiones
+              </p>
+              <div class="mt-2 flex flex-wrap gap-2">
+                {item.divisions.map((div) => (
+                  <span class="rounded-lg border border-irg-border bg-irg-paper px-3 py-1 text-xs font-bold text-irg-ink">
+                    {item.code}.º {div}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2 border-t border-irg-border pt-4 text-sm">
+              <a
+                href={`mailto:${SITE.contact.email}?subject=Consulta%20Actividades%20${encodeURIComponent(item.year)}`}
+                class="flex items-center justify-between rounded-xl bg-irg-paper px-3.5 py-2.5 font-semibold text-irg-ink transition hover:bg-irg-gold/30"
+              >
+                <span>Solicitar guías / programas vigentes</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/horarios"
+                class="flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-bold text-irg-red-dark hover:underline"
+              >
+                <span>Ver horarios de cursada</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 rounded-2xl border border-irg-border bg-irg-gold-soft p-6" data-reveal>
+      <h3 class="font-display text-base font-extrabold text-irg-ink">
+        ¿Necesitás programas de examen o material específico?
+      </h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-irg-muted">
+        El material pedagógico vigente se entrega a través de los canales oficiales de cada materia y en Secretaría. Para mesas previas o equivalencias escribinos a{' '}
+        <a href={`mailto:${SITE.contact.email}`} class="font-bold text-irg-red-dark hover:underline">
+          {SITE.contact.email}
+        </a>{' '}
+        indicando nombre completo, año y división.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const initShiftSwitcher = () => {
+    const shiftBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-shift-btn]'));
+    const shiftBadges = Array.from(document.querySelectorAll<HTMLElement>('[data-shift-badge]'));
+    if (!shiftBtns.length) return;
+
+    shiftBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const shift = btn.dataset.shiftBtn === 'T' ? 'Turno Tarde' : 'Turno Mañana';
+        shiftBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', String(active));
+          b.className = active
+            ? 'rounded-lg bg-irg-ink px-4 py-2 text-sm font-bold text-irg-gold transition'
+            : 'rounded-lg px-4 py-2 text-sm font-bold text-irg-ink transition hover:bg-white';
+        });
+        shiftBadges.forEach((badge) => {
+          badge.textContent = shift;
+        });
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initShiftSwitcher);
+</script>

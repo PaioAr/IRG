@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+
+const requirements = [
+  'DNI del estudiante (original y fotocopia).',
+  'Partida de nacimiento (original y fotocopia).',
+  'Libreta de vacunación actualizada.',
+  'Certificado de alumno regular de 6.º año de Primaria (para ingresantes a 1.º año).',
+  'Certificado de Libre Deuda (en caso de provenir de otra institución privada).',
+  'Comprobante de pago de reserva de vacante en Tesorería.',
+  'Planillas de inscripción completas y firmadas por madre, padre o tutor.',
+];
+---
+
+<Layout
+  title={`Reserva de vacante e Inscripciones · ${SITE.name}`}
+  description="Información de inscripción a 1.º año y reinscripción del Instituto Ricardo Güiraldes en Banfield: requisitos, documentación y horarios de Secretaría."
+>
+  <PageHeader
+    eyebrow={`Ciclo Lectivo ${SITE.currentCycle}`}
+    title="Reserva de vacante e inscripciones"
+    description="Conocé la documentación requerida, los pasos del trámite y los horarios de Secretaría para ingresar a 1.º año o realizar la reinscripción."
+    breadcrumbs={[{ label: 'Reserva de vacante' }]}
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <!-- Left: Requirements checklist -->
+      <div class="lg:col-span-7" data-reveal>
+        <div class="rounded-3xl border border-irg-border bg-white p-7 sm:p-9">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-irg-border pb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-irg-red-dark">
+                Lista de verificación
+              </span>
+              <h2 class="font-display mt-1 text-2xl font-extrabold text-irg-ink">
+                Documentación requerida
+              </h2>
+            </div>
+            <span id="checklist-progress" class="rounded-full bg-irg-gold/55 px-3.5 py-1 text-xs font-bold text-irg-ink">
+              0 de {requirements.length} listos
+            </span>
+          </div>
+
+          <p class="mt-4 text-sm text-irg-muted">
+            Marcá cada documento a medida que lo preparás antes de presentarte en Secretaría:
+          </p>
+
+          <ul class="mt-6 space-y-3" id="requirements-list">
+            {
+              requirements.map((req, index) => (
+                <li>
+                  <label class="flex cursor-pointer items-start gap-3.5 rounded-2xl border border-irg-border bg-irg-paper p-4 transition hover:border-irg-ink">
+                    <input
+                      type="checkbox"
+                      data-req-checkbox
+                      id={`req-${index}`}
+                      class="mt-0.5 h-5 w-5 shrink-0 rounded border-irg-ink accent-irg-red-dark"
+                    />
+                    <span class="text-sm font-medium leading-relaxed text-irg-ink">{req}</span>
+                  </label>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-irg-border pt-6">
+            <a
+              href={`${SITE.legacyDocsBaseUrl}/PDF/Inscripción2025.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl bg-irg-red-dark px-5 py-3 text-sm font-bold text-white transition hover:bg-irg-red"
+            >
+              Descargar planilla base (PDF)
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="/contacto"
+              class="inline-flex items-center gap-2 rounded-xl border border-irg-ink bg-white px-5 py-3 text-sm font-bold text-irg-ink transition hover:bg-irg-gold/30"
+            >
+              Consultar por vacantes
+            </a>
+          </div>
+          <p class="mt-3 text-xs text-irg-muted">
+            También podés retirar la planilla impresa en Secretaría o pedirla por correo a{' '}
+            <a href={`mailto:${SITE.contact.email}`} class="font-semibold text-irg-red-dark hover:underline">
+              {SITE.contact.email}
+            </a>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Hours & Process -->
+      <div class="space-y-6 lg:col-span-5" data-reveal data-delay="90">
+        <div class="rounded-3xl border border-irg-ink bg-irg-gold/35 p-7">
+          <span class="inline-block rounded-lg bg-irg-ink px-3 py-1 text-xs font-bold uppercase tracking-wider text-irg-gold">
+            Atención presencial
+          </span>
+          <h3 class="font-display mt-4 text-2xl font-extrabold text-irg-ink">
+            Horarios de inscripción
+          </h3>
+          <p class="mt-2 text-base font-bold text-irg-ink">
+            {SITE.contact.hours.inscripciones}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-irg-ink/80">
+            En <strong class="font-semibold">{SITE.contact.address}</strong>, Banfield ({SITE.contact.landmark}).
+          </p>
+          <div class="mt-5 border-t border-irg-ink/15 pt-4 text-sm text-irg-ink/85">
+            <p class="font-semibold">Teléfonos:</p>
+            <p class="mt-1">
+              <a href={SITE.contact.phones[0].href} class="font-bold underline">{SITE.contact.phones[0].label}</a>
+              {' · '}
+              <a href={SITE.contact.phones[1].href} class="font-bold underline">{SITE.contact.phones[1].label}</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-irg-border bg-white p-7">
+          <h3 class="font-display text-lg font-extrabold text-irg-ink">
+            Pasos para inscribirse
+          </h3>
+          <ol class="mt-4 space-y-4 text-sm">
+            <li class="flex gap-3">
+              <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-irg-red text-xs font-extrabold text-white">1</span>
+              <div>
+                <p class="font-bold text-irg-ink">Consulta inicial</p>
+                <p class="text-irg-muted">Verificá disponibilidad de vacantes para 1.º año o pase en Secretaría.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-irg-gold text-xs font-extrabold text-irg-ink">2</span>
+              <div>
+                <p class="font-bold text-irg-ink">Reserva en Tesorería</p>
+                <p class="text-irg-muted">Aboná el arancel de reserva dentro del horario de atención.</p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-irg-ink text-xs font-extrabold text-irg-gold">3</span>
+              <div>
+                <p class="font-bold text-irg-ink">Entrega de legajo</p>
+                <p class="text-irg-muted">Presentá las planillas firmadas y la documentación en Secretaría.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const initReservaChecklist = () => {
+    const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('[data-req-checkbox]'));
+    const progress = document.getElementById('checklist-progress');
+    if (!checkboxes.length || !progress) return;
+
+    const updateProgress = () => {
+      const checked = checkboxes.filter((cb) => cb.checked).length;
+      progress.textContent = `${checked} de ${checkboxes.length} listos`;
+    };
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', updateProgress));
+  };
+
+  document.addEventListener('astro:page-load', initReservaChecklist);
+</script>

@@ -1,0 +1,47 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  breadcrumbs?: { label: string; href?: string }[];
+}
+
+const { eyebrow, title, description, breadcrumbs = [] } = Astro.props;
+---
+
+<section class="bg-editorial-grid relative border-b border-irg-border bg-white">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    {
+      breadcrumbs.length > 0 && (
+        <nav aria-label="Ruta de navegación" class="hero-stagger-1 mb-5 flex items-center gap-2 text-xs font-medium text-irg-muted">
+          <a href="/" class="hover:text-irg-ink">Inicio</a>
+          {breadcrumbs.map((crumb) => (
+            <>
+              <span aria-hidden="true">/</span>
+              {crumb.href ? (
+                <a href={crumb.href} class="hover:text-irg-ink">{crumb.label}</a>
+              ) : (
+                <span class="font-semibold text-irg-ink">{crumb.label}</span>
+              )}
+            </>
+          ))}
+        </nav>
+      )
+    }
+
+    <div class="hero-stagger-1 flex items-center gap-3">
+      <span class="h-1 w-8 rounded-full bg-irg-red"></span>
+      <span class="text-xs font-bold uppercase tracking-widest text-irg-red-dark">
+        {eyebrow}
+      </span>
+    </div>
+
+    <h1 class="hero-stagger-2 font-display mt-3 max-w-3xl text-3xl font-extrabold tracking-tight text-irg-ink sm:text-4xl lg:text-5xl">
+      {title}
+    </h1>
+
+    <p class="hero-stagger-3 mt-4 max-w-2xl text-base leading-relaxed text-irg-muted sm:text-lg">
+      {description}
+    </p>
+  </div>
+</section>
